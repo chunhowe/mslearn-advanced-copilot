@@ -11,6 +11,29 @@ Gain more practical experience by using this repository that contains a Python W
 1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup)
 1. Open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python)
 
+## Run the application
+
+The application requires Python 3.10 or later. Install the dependencies, then
+start the FastAPI development server:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+The API is available at <http://127.0.0.1:8000>. Open
+<http://127.0.0.1:8000/docs> for the interactive API documentation. The root
+URL redirects to the documentation, and the country list is available at
+<http://127.0.0.1:8000/countries>.
+
+Run the test suite from the repository root with:
+
+```bash
+pytest
+```
+
 ## 💪🏽 Exercise
 The current API is not exposing country/{country} which needs to be implemented to list cities. The route should allow only GET HTTP requests with a JSON response providing information from the historical high and low for that country, city, and given month.
 
